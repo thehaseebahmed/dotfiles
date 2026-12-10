@@ -11,17 +11,28 @@ apps/*
 # Linux
 {{- if ne .osid "linux-manjaro" }}
 .config/*
-{{ end -}}
+{{- end }}
 
 # MacOS
 {{- if ne .osid "darwin" }}
 Library/
 .aerospace.toml
-{{ end -}}
+{{- end }}
+
+{{- if eq .chezmoi.fqdnHostname "MB-L6WRX1P97K" }}
+!apps/hindsight
+!apps/hindsight/*.*
+!apps/litellm
+!apps/litellm/*.*
+!apps/postgres
+!apps/postgres/*.*
+!apps/postgres/Dockerfile
+!apps/docker-compose.yaml
+{{- end -}}
 
 {{- if eq .osid "darwin" }}
 !.config/ziit/
-{{ end -}}
+{{- end }}
 
 # Windows
 {{- if ne .osid "windows" }}

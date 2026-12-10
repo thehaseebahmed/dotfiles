@@ -29,6 +29,14 @@ services:
       # ── Shared PostgreSQL ──
       HINDSIGHT_API_DATABASE_URL: ${DATABASE_URL}
       HINDSIGHT_API_RUN_MIGRATIONS_ON_STARTUP: "true"
+
+      # ── Local embedding/reranker models, prefetched into the mounted cache ──
+      # (huggingface.co is TLS-intercepted by Zscaler on the Mac, so the container
+      # can't download them itself.)
+      HF_HOME: /hf-cache
+      HF_HUB_OFFLINE: "1"
+    volumes:
+      - ~/volumes/hindsight/hf-cache:/hf-cache
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8888/health"]
       interval: 15s

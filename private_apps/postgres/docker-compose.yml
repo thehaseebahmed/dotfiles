@@ -11,6 +11,7 @@ services:
       PGDATA: /var/lib/postgresql/data/pgdata
     volumes:
       - ~/volumes/postgres/data:/var/lib/postgresql/data
+      - ./init-hindsight.sh:/docker-entrypoint-initdb.d/init-hindsight.sh:ro
     healthcheck:
       test:
         ["CMD-SHELL", 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']

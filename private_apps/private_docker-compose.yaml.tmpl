@@ -1,11 +1,16 @@
 include:
+{{- if ne .chezmoi.fqdnHostname "MB-L6WRX1P97K" }}
   - path: arcane/docker-compose.yaml
+{{- end }}
 {{- if hasPrefix "homelab-" .chezmoi.fqdnHostname }}
   - path: resilio-sync/docker-compose.yaml
   - path: zerobyte/docker-compose.yaml
 {{- end }}
 {{- if eq .chezmoi.fqdnHostname "Haseebs-SER9" }}
   - path: hermes/docker-compose.yaml
+{{- else if eq .chezmoi.fqdnHostname "MB-L6WRX1P97K" }}
+  - path: hindsight/docker-compose.yml
+  - path: postgres/docker-compose.yml
 {{- else if eq .chezmoi.fqdnHostname "homelab-002" }}
   - path: actual-budget/docker-compose.yaml
   - path: airtrail/docker-compose.yml
