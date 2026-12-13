@@ -1,6 +1,6 @@
 services:
   wakapi:
-    image: ghcr.io/muety/wakapi:2.18.2
+    image: ghcr.io/muety/wakapi:2.19.0
     init: true
     ports:
       - 3222:3000
