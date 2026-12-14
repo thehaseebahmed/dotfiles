@@ -1,7 +1,7 @@
 # Shared Postgres for the homelab apps: Postgres 18 + pgvector + PostGIS.
 # Reconstructed from the layers of the `apps-postgres` image running on homelab-002
 # (the original Dockerfile was never committed).
-FROM postgres:18
+FROM postgres:19
 
 ARG PG_MAJOR=18
 
