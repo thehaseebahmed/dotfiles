@@ -55,6 +55,7 @@ OneDrive/
 
 {{- if eq .chezmoi.fqdnHostname "haseebs-ser9-linux"}}
 !apps/arcane
+!apps/arcane-edge
 {{ end -}}
 
 # Homelab Machines
