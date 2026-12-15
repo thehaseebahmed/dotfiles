@@ -3,12 +3,15 @@
 
 services:
   arcane:
-    image: ghcr.io/getarcaneapp/arcane:v2.16.1
+    image: ghcr.io/getarcaneapp/arcane:latest
     container_name: arcane
     restart: unless-stopped
     
     ports:
       - 3552:3552
+{{- if eq .chezmoi.hostname "haseebs-ser9-linux" }}
+      - 3553:3552
+{{- end }}
     
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock

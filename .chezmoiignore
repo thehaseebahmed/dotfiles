@@ -53,6 +53,10 @@ OneDrive/
 !apps/docker-compose.yaml
 {{ end -}}
 
+{{- if eq .chezmoi.fqdnHostname "haseebs-ser9-linux"}}
+!apps/arcane
+{{ end -}}
+
 # Homelab Machines
 {{- if hasPrefix "homelab-" .chezmoi.fqdnHostname }}
 # Homelab machines: ignore everything, then allowlist specific configs
