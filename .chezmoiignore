@@ -57,6 +57,8 @@ OneDrive/
 !apps/arcane
 !apps/arcane-edge
 !apps/hermes
+!apps/rest-server
+!apps/rest-server/**
 {{ end -}}
 
 # Homelab Machines

@@ -1,0 +1,17 @@
+services:
+  rest-server:
+    image: restic/rest-server:0.13.0
+    container_name: rest-server
+    restart: unless-stopped
+
+    # bound to the tailnet interface only
+    ports:
+      - "100.112.177.116:8000:8000"
+
+    volumes:
+      - ~/volumes/rest-server:/data
+      - ./htpasswd:/etc/rest-server/htpasswd:ro
+
+    environment:
+      DATA_DIRECTORY: /data
+      PASSWORD_FILE: /etc/rest-server/htpasswd
