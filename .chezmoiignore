@@ -71,15 +71,16 @@ OneDrive/
 !.ssh
 !.ssh/authorized_keys
 !apps
+{{- if eq .chezmoi.fqdnHostname "homelab-004.lan" }}
+{{- range list "arcane" "arcane-edge" "resilio-sync" "zerobyte" "jellyfin" "bookorbit" }}
+!apps/{{ . }}
+!apps/{{ . }}/**
+{{- end }}
+{{- else }}
 !apps/**
 !apps/**/*.*
+{{- end }}
 
 # Allowed scripts for homelab
 !.chezmoiscripts/homelab_*
 {{ end -}}
-
-{{- if eq .chezmoi.fqdnHostname "homelab-004.lan" }}
-# hermes decommissioned on homelab-004: data kept, Docker stack removed
-apps/hermes
-apps/hermes/**
-{{- end }}
