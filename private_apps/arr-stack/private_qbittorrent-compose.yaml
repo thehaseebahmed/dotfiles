@@ -1,4 +1,51 @@
 services:
+  radarr:
+    image: ghcr.io/hotio/radarr:release-6.2.1.10461
+    container_name: radarr
+    restart: unless-stopped
+    network_mode: "service:qbittorrent"
+
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - UMASK=002
+      - TZ=Europe/Amsterdam
+
+    volumes:
+      - ~/volumes/radarr/config:/config
+      - ~/volumes/data:/data
+
+  sonarr:
+    image: ghcr.io/hotio/sonarr:release-4.0.17.2952
+    container_name: sonarr
+    restart: unless-stopped
+    network_mode: "service:qbittorrent"
+
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - UMASK=002
+      - TZ=Europe/Amsterdam
+
+    volumes:
+      - ~/volumes/sonarr/config:/config
+      - ~/volumes/data:/data
+
+  prowlarr:
+    image: ghcr.io/hotio/prowlarr:release-2.4.0.5397
+    container_name: prowlarr
+    restart: always
+    network_mode: "service:qbittorrent"
+
+    volumes:
+      - ~/volumes/prowlarr/config:/config
+
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - UMASK=002
+      - TZ=Europe/Amsterdam
+
   qbittorrent:
     image: ghcr.io/hotio/qbittorrent:release-v5.2.1
     container_name: qbittorrent
@@ -7,7 +54,11 @@ services:
     networks:
       - arr-stack
     ports:
-      - "8080:8080"
+      - "9696:9696" # Prowlarr
+      - "7878:7878" # Radarr
+      - "8080:8080" # qBittorrent
+      - "5010:5010" # Mousehole
+      - "8989:8989" # Sonarr
 
     volumes:
       - ~/volumes/qbittorrent/config:/config
@@ -15,7 +66,7 @@ services:
       - ~/volumes/data/torrents:/torrents
       - ~/volumes/data:/data
 
-    env_file: qbittorrent.env
+    env_file: .env
     environment:
       - PUID=1000
       - PGID=1000
@@ -26,16 +77,15 @@ services:
 
     cap_add:
       - NET_ADMIN
-  seedboxapi:
-    container_name: seedboxapi
-    image: myanonamouse/seedboxapi
-    restart: unless-stopped
-    user: 1000:1000
+
+  mousehole:
+    image: tmmrtn/mousehole:latest
     network_mode: "service:qbittorrent"
-    volumes:
-      - ~/volumes/seedboxapi/config:/config
     environment:
-      - PUID=1000
-      - PGID=1000
-      - DEBUG=1
-      - mam_id=${MAM_ID}
+      MOUSEHOLE_AUTH_PASSWORD: abc1234
+      MOUSEHOLE_ALLOWED_HOSTS: homelab-003.lykoi-mark.ts.net:5010
+    volumes:
+      - mousehole:/var/lib/mousehole
+
+volumes:
+  mousehole:

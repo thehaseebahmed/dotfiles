@@ -37,13 +37,9 @@ include:
 {{- else if eq .chezmoi.fqdnHostname "homelab-003" }}
   - path: arr-stack/network-compose.yaml
   - path: arr-stack/bazarr-compose.yaml
-  - path: arr-stack/bookshelf-compose.yaml
   - path: arr-stack/profilarr-compose.yaml
-  - path: arr-stack/prowlarr-compose.yaml
   - path: arr-stack/qbittorrent-compose.yaml
   - path: arr-stack/qui-compose.yaml
-  - path: arr-stack/radarr-compose.yaml
-  - path: arr-stack/sonarr-compose.yaml
   - path: jellyfin/docker-compose.yaml
   - path: seerr/docker-compose.yaml
 {{- else if eq .chezmoi.fqdnHostname "homelab-004.lan" }}
