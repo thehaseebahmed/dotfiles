@@ -2,7 +2,8 @@ services:
   jellyfin:
     container_name: jellyfin
     image: ghcr.io/hotio/jellyfin:release-12.1
-    
+    restart: unless-stopped
+
     ports:
       - "8096:8096"
 
@@ -11,7 +12,13 @@ services:
       - PGID=1000
       - UMASK=002
       - TZ=Europe/Amsterdam
-    
+{{- if eq .chezmoi.fqdnHostname "homelab-004" }}
+    devices:
+      - /dev/dri:/dev/dri
+    group_add:
+      - "992"
+{{- end }}
+
     volumes:
       - ~/volumes/jellyfin/config:/config
       - ~/volumes/data:/data
