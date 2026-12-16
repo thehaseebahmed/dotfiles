@@ -77,3 +77,9 @@ OneDrive/
 # Allowed scripts for homelab
 !.chezmoiscripts/homelab_*
 {{ end -}}
+
+{{- if eq .chezmoi.fqdnHostname "homelab-004.lan" }}
+# hermes decommissioned on homelab-004: data kept, Docker stack removed
+apps/hermes
+apps/hermes/**
+{{- end }}
