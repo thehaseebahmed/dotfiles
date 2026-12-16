@@ -11,6 +11,7 @@
           hide-header: true
           show-failing-only: true
           sites:
+            - $include: services/e.yml
             - $include: services/a.yml
             - $include: services/b.yml
             - $include: services/g.yml
@@ -65,6 +66,12 @@
           title: B
           sites:
             $include: services/b.yml
+
+        - type: monitor
+          cache: 15m
+          title: E
+          sites:
+            $include: services/e.yml
 
         - type: monitor
           cache: 15m
