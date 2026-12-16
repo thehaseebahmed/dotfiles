@@ -13,3 +13,9 @@
   basic-auth:
       username: thehaseebahmed
       password: ${RESILIO_SYNC}
+- title: Resilio Sync (004)
+  url: http://100.121.109.12:8888/
+  icon: di:resiliosync
+  basic-auth:
+      username: thehaseebahmed
+      password: ${RESILIO_SYNC}
