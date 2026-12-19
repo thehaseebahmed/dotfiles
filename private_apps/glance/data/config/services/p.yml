@@ -4,3 +4,6 @@
 - title: Prowlarr
   url: http://homelab-003.lykoi-mark.ts.net:9696/
   icon: di:prowlarr
+- title: Penpot
+  url: http://homelab-002.lykoi-mark.ts.net:9001/
+  icon: di:penpot

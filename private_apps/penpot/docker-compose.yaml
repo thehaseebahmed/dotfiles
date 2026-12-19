@@ -19,10 +19,6 @@ x-database: &penpot-database
 networks:
   penpot:
 
-volumes:
-  penpot_postgres_v15:
-  penpot_assets:
-
 services:
   penpot-frontend:
     image: "penpotapp/frontend:${PENPOT_VERSION:-2.18}"
@@ -31,7 +27,7 @@ services:
     ports:
       - "100.85.95.85:9001:8080"   # tailnet only
     volumes:
-      - penpot_assets:/opt/data/assets
+      - /home/tha/volumes/penpot/assets:/opt/data/assets
     depends_on:
       - penpot-backend
       - penpot-admin-console
@@ -48,7 +44,7 @@ services:
     container_name: penpot-backend
     restart: unless-stopped
     volumes:
-      - penpot_assets:/opt/data/assets
+      - /home/tha/volumes/penpot/assets:/opt/data/assets
     depends_on:
       penpot-postgres:
         condition: service_healthy
@@ -110,7 +106,7 @@ services:
       retries: 5
       start_period: 2s
     volumes:
-      - penpot_postgres_v15:/var/lib/postgresql/data
+      - /home/tha/volumes/penpot/postgres:/var/lib/postgresql/data
     networks:
       - penpot
     environment:
