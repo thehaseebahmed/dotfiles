@@ -12,11 +12,15 @@ include:
   - path: hindsight/docker-compose.yml
   - path: postgres/docker-compose.yml
 {{- else if eq .chezmoi.fqdnHostname "homelab-002" }}
+  - path: mcp-proxy/docker-compose.yaml
+  - path: mcp-enable-banking/docker-compose.yaml
+  - path: executor/docker-compose.yml
   - path: actual-budget/docker-compose.yaml
   - path: airtrail/docker-compose.yml
   - path: bento-pdf/docker-compose.yml
   - path: bookorbit/docker-compose.yml
   - path: cloudflared/docker-compose.yaml
+  - path: doop/docker-compose.yaml
   - path: open-wearables/docker-compose.yml
   - path: jellyfin/docker-compose.yaml
   - path: geopulse/docker-compose.yml
