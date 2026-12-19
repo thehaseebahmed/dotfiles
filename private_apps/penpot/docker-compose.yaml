@@ -116,7 +116,7 @@ services:
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
 
   penpot-valkey:
-    image: valkey/valkey:8.1
+    image: valkey/valkey:9.2
     container_name: penpot-valkey
     restart: unless-stopped
     healthcheck:
