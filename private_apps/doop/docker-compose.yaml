@@ -17,6 +17,7 @@ services:
       ADMIN_EMAILS: ${ADMIN_EMAILS:-}
       SIGNUP_EMAIL_DOMAINS: ${SIGNUP_EMAIL_DOMAINS:-}
       DEFAULT_LOCALE: ${DEFAULT_LOCALE:-en}
+      SECRETS_ENCRYPTION_KEYS: ${SECRETS_ENCRYPTION_KEYS:-}
     volumes:
       - doop-data:/app/data
     depends_on:
