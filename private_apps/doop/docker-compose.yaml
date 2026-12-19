@@ -1,0 +1,44 @@
+services:
+  doop:
+    build:
+      context: ./src
+      dockerfile: Dockerfile
+    image: doop:local
+    container_name: doop
+    restart: unless-stopped
+    # longer than the server's 15s shutdown limit so it can flush pending writes
+    stop_grace_period: 20s
+    ports:
+      - "100.85.95.85:4401:4400"   # tailnet only
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET}
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL}
+      ADMIN_EMAILS: ${ADMIN_EMAILS:-}
+      SIGNUP_EMAIL_DOMAINS: ${SIGNUP_EMAIL_DOMAINS:-}
+      DEFAULT_LOCALE: ${DEFAULT_LOCALE:-en}
+    volumes:
+      - doop-data:/app/data
+    depends_on:
+      doop-db:
+        condition: service_healthy
+
+  doop-db:
+    image: postgres:16-alpine
+    container_name: doop-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: doop
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: doop
+    volumes:
+      - doop-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U doop"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  doop-data:
+  doop-pg:
