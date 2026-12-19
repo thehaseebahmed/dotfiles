@@ -9,6 +9,9 @@ services:
       - "127.0.0.1:8642:8642"   # gateway API
       - "127.0.0.1:9119:9119"   # dashboard (only reached when HERMES_DASHBOARD=1)
       - "127.0.0.1:8644:8644"
+{{- if eq .chezmoi.fqdnHostname "homelab-002" }}
+      - "100.85.95.85:19988:19988"   # browse relay (tailnet only)
+{{- end }}
     volumes:
       - ./.gitconfig:/opt/data/.gitconfig
 {{- if hasPrefix "homelab-" .chezmoi.fqdnHostname }}
