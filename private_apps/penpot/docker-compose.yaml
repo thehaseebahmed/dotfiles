@@ -95,7 +95,7 @@ services:
       PENPOT_REDIS_URI: redis://penpot-valkey/0
 
   penpot-postgres:
-    image: "postgres:15"
+    image: "postgres:19"
     container_name: penpot-postgres
     restart: unless-stopped
     stop_signal: SIGINT
