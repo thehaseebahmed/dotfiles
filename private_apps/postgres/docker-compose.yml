@@ -1,6 +1,7 @@
 services:
   postgres:
     container_name: postgres
+    shm_size: 1g
     build: .
     restart: unless-stopped
     ports:
