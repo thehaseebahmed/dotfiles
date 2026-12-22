@@ -1,0 +1,13 @@
+services:
+  executor:
+    image: ghcr.io/usefulsoftwareco/executor-selfhost:2.0.0-beta.60
+    container_name: executor
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4400:4400"
+    volumes:
+      - executor-v2-data:/app/data
+
+volumes:
+  executor-v2-data:
