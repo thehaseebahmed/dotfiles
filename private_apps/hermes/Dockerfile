@@ -1,4 +1,4 @@
-FROM nousresearch/hermes-agent:v1.0.8
+FROM nousresearch/hermes-agent:v1.1.0
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     bsdextrautils \
