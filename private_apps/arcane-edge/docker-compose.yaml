@@ -1,7 +1,7 @@
 # Arcane edge agent (ser9-linux) - outbound only, no published ports
 services:
   arcane-edge-agent:
-    image: ghcr.io/getarcaneapp/agent:v3.4.2
+    image: ghcr.io/getarcaneapp/agent:v3.5.0
     container_name: arcane-edge-agent
     restart: unless-stopped
     environment:
