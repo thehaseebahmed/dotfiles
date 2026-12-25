@@ -127,51 +127,28 @@
     "opencode-go": {
       "keys": [
         {
-          "name": "OPENCODE_API_KEY",
-          "value": "env.OPENCODE_API_KEY",
-          "models": [
-            "deepseek-1"
-          ],
-          "weight": 1,
-          "aliases": {
-            "deepseek-1": "deepseek-v4.1-flash"
-          }
-        },
-        {
           "name": "OPENCODE_API_KEY_2",
           "value": "env.OPENCODE_API_KEY_2",
           "models": [
-            "deepseek-2",
-            "deepseek-v4.1-flash"
+            "*"
           ],
-          "weight": 1,
-          "aliases": {
-            "deepseek-2": "deepseek-v4.1-flash"
-          }
+          "weight": 1
         },
         {
           "name": "OPENCODE_API_KEY_3",
           "value": "env.OPENCODE_API_KEY_3",
           "models": [
-            "deepseek-3",
-            "deepseek-v4.1-flash"
+            "*"
           ],
-          "weight": 1,
-          "aliases": {
-            "deepseek-3": "deepseek-v4.1-flash"
-          }
+          "weight": 1
         },
         {
           "name": "OPENCODE_API_KEY_4",
           "value": "env.OPENCODE_API_KEY_4",
           "models": [
-            "deepseek-4",
-            "deepseek-v4.1-flash"
+            "*"
           ],
-          "weight": 1,
-          "aliases": {
-            "deepseek-4": "deepseek-v4.1-flash"
-          }
+          "weight": 1
         }
       ]
     }
