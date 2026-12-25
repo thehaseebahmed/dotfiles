@@ -1,0 +1,156 @@
+{
+  "$schema": "https://www.getbifrost.ai/schema",
+  "encryption_key": "env.BIFROST_ENCRYPTION_KEY",
+  "client": {
+    "enable_logging": true,
+    "enforce_auth_on_inference": true,
+    "allowed_origins": [
+      "*"
+    ],
+    "initial_pool_size": 50,
+    "log_retention_days": 30
+  },
+  "config_store": {
+    "enabled": true,
+    "type": "sqlite",
+    "config": {
+      "path": "/app/data/config.db"
+    }
+  },
+  "logs_store": {
+    "enabled": true,
+    "type": "sqlite",
+    "config": {
+      "path": "/app/data/logs.db"
+    }
+  },
+  "governance": {
+    "auth_config": {
+      "is_enabled": true,
+      "admin_username": "env.BIFROST_ADMIN_USERNAME",
+      "admin_password": "env.BIFROST_ADMIN_PASSWORD",
+      "disable_auth_on_inference": false
+    },
+    "virtual_keys": [
+      {
+        "id": "vk-hermes",
+        "name": "hermes-profiles",
+        "value": "env.BIFROST_VK_HERMES",
+        "is_active": true,
+        "allow_all_providers": true,
+        "provider_configs": []
+      }
+    ]
+  },
+  "providers": {
+    "ollama-cloud": {
+      "network_config": {
+        "base_url": "https://ollama.com",
+        "default_request_timeout_in_seconds": 600,
+        "max_retries": 2
+      },
+      "custom_provider_config": {
+        "base_provider_type": "openai",
+        "allowed_requests": {
+          "chat_completion": true,
+          "chat_completion_stream": true,
+          "responses": false,
+          "responses_stream": false,
+          "embedding": false
+        }
+      },
+      "keys": [
+        {
+          "name": "OLLAMA_API_KEY",
+          "value": "env.OLLAMA_API_KEY",
+          "models": [
+            "*"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    "melious": {
+      "network_config": {
+        "base_url": "https://api.melious.ai",
+        "default_request_timeout_in_seconds": 600,
+        "max_retries": 2
+      },
+      "custom_provider_config": {
+        "base_provider_type": "openai",
+        "allowed_requests": {
+          "chat_completion": true,
+          "chat_completion_stream": true,
+          "responses": false,
+          "responses_stream": false,
+          "embedding": false
+        }
+      },
+      "keys": [
+        {
+          "name": "MELIOUS_API_KEY",
+          "value": "env.MELIOUS_API_KEY",
+          "models": [
+            "*"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    "thinkingmachines": {
+      "network_config": {
+        "base_url": "http://100.112.177.116:8080",
+        "default_request_timeout_in_seconds": 600,
+        "max_retries": 2
+      },
+      "custom_provider_config": {
+        "base_provider_type": "openai",
+        "allowed_requests": {
+          "chat_completion": true,
+          "chat_completion_stream": true,
+          "responses": false,
+          "responses_stream": false,
+          "embedding": false
+        }
+      },
+      "keys": [
+        {
+          "name": "THINKINGMACHINES_API_KEY",
+          "value": "env.THINKINGMACHINES_API_KEY",
+          "models": [
+            "*"
+          ],
+          "weight": 1
+        }
+      ]
+    },
+    "opencode-go": {
+      "keys": [
+        {
+          "name": "OPENCODE_API_KEY_2",
+          "value": "env.OPENCODE_API_KEY_2",
+          "models": [
+            "*"
+          ],
+          "weight": 1
+        },
+        {
+          "name": "OPENCODE_API_KEY_3",
+          "value": "env.OPENCODE_API_KEY_3",
+          "models": [
+            "*"
+          ],
+          "weight": 1
+        },
+        {
+          "name": "OPENCODE_API_KEY_4",
+          "value": "env.OPENCODE_API_KEY_4",
+          "models": [
+            "*"
+          ],
+          "weight": 1
+        }
+      ]
+    }
+  }
+}
