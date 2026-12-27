@@ -171,6 +171,15 @@ model_list:
       mode: chat
       max_input_tokens: 131072
 
+  - model_name: dl/deepseek-v4.1-flash
+    litellm_params:
+      model: openai/deepseek/deepseek-v4.1-flash-1214
+      api_base: https://api.dl.new/v1
+      api_key: os.environ/DL_API_KEY
+    model_info:
+      mode: chat
+      max_input_tokens: 1000000
+
 litellm_settings:
   drop_params: true
 
