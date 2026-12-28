@@ -185,6 +185,38 @@
           }
         }
       ]
+    },
+    "vercel": {
+      "network_config": {
+        "base_url": "https://ai-gateway.vercel.sh",
+        "default_request_timeout_in_seconds": 600,
+        "max_retries": 2
+      },
+      "custom_provider_config": {
+        "base_provider_type": "openai",
+        "allowed_requests": {
+          "chat_completion": true,
+          "chat_completion_stream": true,
+          "responses": false,
+          "responses_stream": false,
+          "embedding": false
+        }
+      },
+      "keys": [
+        {
+          "name": "VERCEL_AI_GATEWAY",
+          "value": "env.VERCEL_AI_GATEWAY",
+          "models": [
+            "*"
+          ],
+          "weight": 1,
+          "aliases": {
+            "vercel/deepseek-v4.1-flash": "deepseek/deepseek-v4.1-flash-1214",
+            "deepseek-v4.1-flash": "deepseek/deepseek-v4.1-flash-1214",
+            "deepseek-v4.1-flash-1214": "deepseek/deepseek-v4.1-flash-1214"
+          }
+        }
+      ]
     }
   }
 }

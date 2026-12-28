@@ -32,6 +32,17 @@ model_list:
     model_info:
       max_input_tokens: 1000000
 
+  - model_name: opencode-go/deepseek-v4.1-flash
+    litellm_params:
+      model: openai/deepseek/deepseek-v4.1-flash-1214
+      api_base: https://ai-gateway.vercel.sh/v1
+      api_key: os.environ/VERCEL_AI_GATEWAY
+      weight: 1
+    model_info:
+      mode: chat
+      max_input_tokens: 1000000
+      max_output_tokens: 384000
+
   - model_name: opencode-go/glm-5.3
     litellm_params:
       model: opencode_go/glm-5.3
@@ -179,6 +190,16 @@ model_list:
     model_info:
       mode: chat
       max_input_tokens: 1000000
+
+  - model_name: vercel/deepseek-v4.1-flash
+    litellm_params:
+      model: openai/deepseek/deepseek-v4.1-flash-1214
+      api_base: https://ai-gateway.vercel.sh/v1
+      api_key: os.environ/VERCEL_AI_GATEWAY
+    model_info:
+      mode: chat
+      max_input_tokens: 1000000
+      max_output_tokens: 384000
 
 litellm_settings:
   drop_params: true
