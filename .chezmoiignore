@@ -4,18 +4,8 @@ setup-git-hooks.sh
 # Configs for Homelab machines, so ignored on all others
 .bashrc
 .sh-aliases
-.chezmoiscripts/run_once_homelab_00_install_rclone.sh
-.chezmoiscripts/run_once_homelab_01_install_restic.sh
-.chezmoiscripts/run_once_homelab_02_install_tailscale.sh
-.chezmoiscripts/run_once_homelab_03_install_docker.sh
-.chezmoiscripts/run_once_homelab_04_install_lazygit.sh
-.chezmoiscripts/run_once_homelab_05_install_lazydocker.sh
-.chezmoiscripts/run_once_homelab_07_setup-media-dirs.sh
-.chezmoiscripts/run_once_homelab_08_install_stress_ng.sh
-.chezmoiscripts/run_once_homelab_09_install_btop.sh
-.chezmoiscripts/run_once_homelab_10_install_nvm.sh
-.chezmoiscripts/run_once_homelab_11_setup-docker-cleanup.sh
-.chezmoiscripts/run_once_homelab_12_create_hermesuser.sh
+.chezmoiscripts/homelab_0[0-57-9]*
+.chezmoiscripts/homelab_1*
 {{- if not (hasPrefix "linux" .osid) }}
 .chezmoiscripts/run_once_homelab_06_install_neovim.sh
 {{- end }}
