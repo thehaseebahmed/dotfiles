@@ -1,5 +1,6 @@
 #!/bin/bash
 set -euo pipefail
+# Shared Linux installer; the homelab_ name keeps the homelab .chezmoiignore allowlist working.
 IFS=$'\n\t'
 
 if [[ "$(uname -s)" != "Linux" ]]; then
