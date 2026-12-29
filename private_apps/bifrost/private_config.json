@@ -217,6 +217,38 @@
           }
         }
       ]
+    },
+    "routerplus": {
+      "network_config": {
+        "base_url": "https://api.routerplus.com",
+        "default_request_timeout_in_seconds": 600,
+        "max_retries": 2
+      },
+      "custom_provider_config": {
+        "base_provider_type": "openai",
+        "allowed_requests": {
+          "chat_completion": true,
+          "chat_completion_stream": true,
+          "responses": false,
+          "responses_stream": false,
+          "embedding": false
+        }
+      },
+      "keys": [
+        {
+          "name": "ROUTER_PLUS_PLUS_KEY",
+          "value": "env.ROUTER_PLUS_PLUS_KEY",
+          "models": [
+            "*"
+          ],
+          "weight": 1,
+          "aliases": {
+            "routerplus/deepseek-v4.1-flash": "deepseek/deepseek-v4.1-flash-1214",
+            "deepseek-v4.1-flash": "deepseek/deepseek-v4.1-flash-1214",
+            "deepseek-v4.1-flash-1214": "deepseek/deepseek-v4.1-flash-1214"
+          }
+        }
+      ]
     }
   }
 }
