@@ -5,6 +5,9 @@ setup-git-hooks.sh
 .bashrc
 .sh-aliases
 .chezmoiscripts/homelab_*
+{{- if hasPrefix "linux" .osid }}
+!.chezmoiscripts/run_once_homelab_06_install_neovim.sh
+{{- end }}
 .ssh/authorized_keys
 apps/*
 
